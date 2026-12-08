@@ -2,13 +2,17 @@
 
 .. _evs_04_3046:
 
-Querying Summary Information of EVS Disks
-=========================================
+Querying Summary Information of EVS Disks (Deprecated)
+======================================================
 
 Function
 --------
 
 This API is used to query the summary information of EVS disks, including the disk quantity, total capacity, and metadata information.
+
+.. important::
+
+   This API has been deprecated. Use another API. For details, see :ref:`Querying Details About All EVS Disks <evs_04_2069>`.
 
 .. note::
 
@@ -41,7 +45,7 @@ Request
 Response
 --------
 
--  Parameter description
+-  Response parameters
 
    +----------------+--------+-------------------------------------------------------------------------------------------------------------------------------------------+
    | Parameter      | Type   | Description                                                                                                                               |
@@ -75,7 +79,7 @@ Response
           }
       }
 
-   or
+   Or
 
    .. code-block::
 

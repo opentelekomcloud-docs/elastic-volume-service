@@ -33,54 +33,52 @@ URI
 Request
 -------
 
--  Parameter description
+-  Request parameters
 
-   +-----------------+------------------+-----------------+------------------------------------------------------------------------------------------------------------------------------------------------+
-   | Parameter       | Type             | Mandatory       | Description                                                                                                                                    |
-   +=================+==================+=================+================================================================================================================================================+
-   | tags            | Array of objects | No              | The key-value pairs of tags. For details, see :ref:`Parameters in the resource_tag field <evs_04_3016__evs_04_2032_li8528152083214>`.          |
-   |                 |                  |                 |                                                                                                                                                |
-   |                 |                  |                 | The **tags** field cannot be left empty.                                                                                                       |
-   |                 |                  |                 |                                                                                                                                                |
-   |                 |                  |                 | One tag list can contain a maximum of 10 keys.                                                                                                 |
-   |                 |                  |                 |                                                                                                                                                |
-   |                 |                  |                 | Tag keys in a tag list must be unique.                                                                                                         |
-   |                 |                  |                 |                                                                                                                                                |
-   |                 |                  |                 | When multiple keys are specified in a tag list, only the disks having all specified keys are queried.                                          |
-   |                 |                  |                 |                                                                                                                                                |
-   |                 |                  |                 | .. note::                                                                                                                                      |
-   |                 |                  |                 |                                                                                                                                                |
-   |                 |                  |                 |    If multiple tag lists are specified in the request, only the disks that meet the requirements of the last tag list are queried.             |
-   +-----------------+------------------+-----------------+------------------------------------------------------------------------------------------------------------------------------------------------+
-   | action          | String           | Yes             | The operation identifier.                                                                                                                      |
-   |                 |                  |                 |                                                                                                                                                |
-   |                 |                  |                 | Specifying **count** queries the number of disks by tag.                                                                                       |
-   +-----------------+------------------+-----------------+------------------------------------------------------------------------------------------------------------------------------------------------+
-   | matches         | Array of objects | No              | The query criteria that the resource supports. For details, see :ref:`Parameters in the match field <evs_04_3016__evs_04_2032_li15751146383>`. |
-   |                 |                  |                 |                                                                                                                                                |
-   |                 |                  |                 | The **matches** field cannot be left empty.                                                                                                    |
-   |                 |                  |                 |                                                                                                                                                |
-   |                 |                  |                 | Tag keys in the list must be unique.                                                                                                           |
-   +-----------------+------------------+-----------------+------------------------------------------------------------------------------------------------------------------------------------------------+
+   +-----------------+------------------+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Parameter       | Type             | Mandatory       | Description                                                                                                                                      |
+   +=================+==================+=================+==================================================================================================================================================+
+   | tags            | Array of objects | No              | The key-value pairs of tags. For details, see :ref:`Parameters in the tags field <evs_04_3016__evs_04_2032_li8528152083214>`.                    |
+   |                 |                  |                 |                                                                                                                                                  |
+   |                 |                  |                 | The **tags** field cannot be left empty.                                                                                                         |
+   |                 |                  |                 |                                                                                                                                                  |
+   |                 |                  |                 | One tag list can contain a maximum of 10 keys.                                                                                                   |
+   |                 |                  |                 |                                                                                                                                                  |
+   |                 |                  |                 | Tag keys in a tag list must be unique.                                                                                                           |
+   |                 |                  |                 |                                                                                                                                                  |
+   |                 |                  |                 | When multiple keys are specified in a tag list, only the disks having all specified keys are queried.                                            |
+   |                 |                  |                 |                                                                                                                                                  |
+   |                 |                  |                 | .. note::                                                                                                                                        |
+   |                 |                  |                 |                                                                                                                                                  |
+   |                 |                  |                 |    If multiple **tags** structures are included in the request, the last **tags** structure will overwrite the previous ones.                    |
+   +-----------------+------------------+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+   | action          | String           | Yes             | The operation identifier.                                                                                                                        |
+   |                 |                  |                 |                                                                                                                                                  |
+   |                 |                  |                 | Specifying **count** queries the number of disks by tag.                                                                                         |
+   +-----------------+------------------+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+   | matches         | Array of objects | No              | The query criteria that the resource supports. For details, see :ref:`Parameters in the matches field <evs_04_3016__evs_04_2032_li15751146383>`. |
+   |                 |                  |                 |                                                                                                                                                  |
+   |                 |                  |                 | The **matches** field cannot be left empty.                                                                                                      |
+   |                 |                  |                 |                                                                                                                                                  |
+   |                 |                  |                 | Tag keys in the list must be unique.                                                                                                             |
+   +-----------------+------------------+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
 
 -  .. _evs_04_3016__evs_04_2032_li8528152083214:
 
-   Parameters in the **resource_tag** field
+   Parameters in the **tags** field
 
    +-----------------+------------------+-----------------+-----------------------------------------------------------------------------------------------------------------------------------------------+
    | Parameter       | Type             | Mandatory       | Description                                                                                                                                   |
    +=================+==================+=================+===============================================================================================================================================+
-   | key             | String           | Yes             | The tag key.                                                                                                                                  |
+   | key             | String           | Yes             | The tag key. Tag keys of a resource must be unique.                                                                                           |
    |                 |                  |                 |                                                                                                                                               |
-   |                 |                  |                 | -  Cannot be left blank.                                                                                                                      |
-   |                 |                  |                 | -  Must be unique for each resource.                                                                                                          |
-   |                 |                  |                 | -  Can contain a maximum of 36 characters.                                                                                                    |
-   |                 |                  |                 | -  Can contain only digits, letters, hyphens (-), and underscores (_).                                                                        |
+   |                 |                  |                 | -  It can contain up to 128 characters.                                                                                                       |
+   |                 |                  |                 | -  It can contain only digits, letters, underscores (_), hyphens (-), and at signs (@).                                                       |
    +-----------------+------------------+-----------------+-----------------------------------------------------------------------------------------------------------------------------------------------+
    | values          | Array of objects | Yes             | The tag value.                                                                                                                                |
    |                 |                  |                 |                                                                                                                                               |
-   |                 |                  |                 | -  Can contain a maximum of 43 characters.                                                                                                    |
-   |                 |                  |                 | -  Can contain only digits, letters, hyphens (-), and underscores (_).                                                                        |
+   |                 |                  |                 | -  It can contain up to 255 characters.                                                                                                       |
+   |                 |                  |                 | -  It can contain only digits, letters, underscores (_), hyphens (-), and at signs (@).                                                       |
    |                 |                  |                 |                                                                                                                                               |
    |                 |                  |                 | One value list can contain a maximum of 10 values.                                                                                            |
    |                 |                  |                 |                                                                                                                                               |
@@ -93,7 +91,7 @@ Request
 
 -  .. _evs_04_3016__evs_04_2032_li15751146383:
 
-   Parameters in the **match** field
+   Parameters in the **matches** field
 
    +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------------------------------+
    | Parameter       | Type            | Mandatory       | Description                                                                                                |
@@ -143,15 +141,15 @@ Request
 Response
 --------
 
--  Parameter description
+-  Response parameters
 
-   +-------------+---------+----------------------------------------------------------------------------------------------------------------------------------------------------+
-   | Parameter   | Type    | Description                                                                                                                                        |
-   +=============+=========+====================================================================================================================================================+
-   | total_count | Integer | The total number of disks that meet the query criteria.                                                                                            |
-   +-------------+---------+----------------------------------------------------------------------------------------------------------------------------------------------------+
-   | error       | Object  | The error message returned when an error occurs. For details, see :ref:`Parameters in the error field <evs_04_3016__evs_04_2032_li0419202382514>`. |
-   +-------------+---------+----------------------------------------------------------------------------------------------------------------------------------------------------+
+   +-------------+---------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Parameter   | Type    | Description                                                                                                                                      |
+   +=============+=========+==================================================================================================================================================+
+   | total_count | Integer | The total number of disks that meet the query criteria.                                                                                          |
+   +-------------+---------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+   | error       | Object  | The error message returned if an error occurs. For details, see :ref:`Parameters in the error field <evs_04_3016__evs_04_2032_li0419202382514>`. |
+   +-------------+---------+--------------------------------------------------------------------------------------------------------------------------------------------------+
 
 -  .. _evs_04_3016__evs_04_2032_li0419202382514:
 
@@ -175,7 +173,7 @@ Response
           "total_count": 1000
       }
 
-   or
+   Or
 
    .. code-block::
 

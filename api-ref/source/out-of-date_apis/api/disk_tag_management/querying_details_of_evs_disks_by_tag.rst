@@ -48,7 +48,7 @@ Request
    |                 |                  |                 |                                                                                                                                                  |
    |                 |                  |                 | .. note::                                                                                                                                        |
    |                 |                  |                 |                                                                                                                                                  |
-   |                 |                  |                 |    If multiple tag lists are specified in the request, only the disks that meet the requirements of the last tag list are queried.               |
+   |                 |                  |                 |    If multiple **tags** structures are included in the request, the last **tags** structure will overwrite the previous ones.                    |
    +-----------------+------------------+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
    | limit           | Integer          | No              | The number of query records.                                                                                                                     |
    |                 |                  |                 |                                                                                                                                                  |
@@ -159,7 +159,7 @@ Response
    =============== =================================== =================
    resource_id     String                              The disk ID.
    resource_name   String                              The disk name.
-   resource_detail object                              The disk details.
+   resource_detail Object                              The disk details.
    tags            Array of Map<String,String> objects The tag list.
    =============== =================================== =================
 
@@ -176,7 +176,7 @@ Response
    +---------------------------------------+-----------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
    | status                                | String                | The disk status. For details, see :ref:`EVS Disk Status <evs_04_0040>`.                                                                               |
    +---------------------------------------+-----------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | attachments                           | Array of Objects      | The disk URI. For details, see :ref:`Parameters in the attachments field <evs_04_3018__evs_04_2034_li1300192465115>`.                                 |
+   | attachments                           | Array of Objects      | The disk attachment information. For details, see :ref:`Parameters in the attachments field <evs_04_3018__evs_04_2034_li1300192465115>`.              |
    +---------------------------------------+-----------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
    | availability_zone                     | String                | The AZ to which the disk belongs.                                                                                                                     |
    +---------------------------------------+-----------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -237,6 +237,12 @@ Response
    | tags                                  | Map<String,String>    | The disk tags. This field has values if the disk has tags. Or, it is left empty.                                                                      |
    +---------------------------------------+-----------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
    | wwn                                   | String                | The unique identifier used when attaching the disk.                                                                                                   |
+   +---------------------------------------+-----------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | enterprise_project_id                 | String                | The ID of the enterprise project that the disk is added to.                                                                                           |
+   |                                       |                       |                                                                                                                                                       |
+   |                                       |                       | .. note::                                                                                                                                             |
+   |                                       |                       |                                                                                                                                                       |
+   |                                       |                       |    Note:                                                                                                                                              |
    +---------------------------------------+-----------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 -  .. _evs_04_3018__evs_04_2034_li16431748455:
@@ -343,9 +349,11 @@ Response
                   "replication_status": "disabled",
                   "snapshot_id": null,
                   "id": "7fa6b592-ac75-460d-a28a-bb17429d1eb2",
+                              "enterprise_project_id": "0",
                   "size": 40,
                   "user_id": "75f26e17348643bfb7718578b04635c2",
                   "os-vol-tenant-attr:tenant_id": "051375756c80d5eb2ff0c014498645fb",
+
                   "service_type": "EVS",
                   "os-vol-mig-status-attr:migstat": null,
                   "metadata": {
