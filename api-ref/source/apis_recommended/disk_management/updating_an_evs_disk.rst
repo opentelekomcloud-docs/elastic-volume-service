@@ -271,7 +271,7 @@ Response
           "volume_image_metadata": null
       }
 
-   or
+   Or
 
    .. code-block::
 

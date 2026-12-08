@@ -22,7 +22,7 @@ EVS Disk
 -  :ref:`Deleting One Piece of Metadata for an EVS Disk <evs_04_3043>`
 -  :ref:`Querying Extension APIs <evs_04_3044>`
 -  :ref:`Querying All AZs <evs_04_3045>`
--  :ref:`Querying Summary Information of EVS Disks <evs_04_3046>`
+-  :ref:`Querying Summary Information of EVS Disks (Deprecated) <evs_04_3046>`
 -  :ref:`Querying Details About a Disk (API V1) <evs_04_0052>`
 -  :ref:`Attaching an EVS Disk <evs_04_2087>`
 -  :ref:`Detaching an EVS Disk <evs_04_2088>`
@@ -50,7 +50,7 @@ EVS Disk
    deleting_one_piece_of_metadata_for_an_evs_disk
    querying_extension_apis
    querying_all_azs
-   querying_summary_information_of_evs_disks
+   querying_summary_information_of_evs_disks_deprecated
    querying_details_about_a_disk_api_v1
    attaching_an_evs_disk
    detaching_an_evs_disk
